@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>yume-hyper-min インストールガイド（Windows）</title>
+<!-- デザインシステム準拠: kikaku (PuttyCrayme) tokens + 14U grid の余白原則 -->
+<style>
+:root{
+  /* 白黒liteグレー + 朱色（Vermilion） */
+  --bg-light:#f8fafc;
+  --bg-surface:#ffffff;
+  --bg-surface-hover:#f1f5f9;
+  --bg-card:#ffffff;
+  --bg-card-subtle:#f8fafc;
+  --bg-card-highlight:#fff5f5;
+  --border-subtle:#e2e8f0;
+  --border-strong:#94a3b8;
+  --border-dark:#0f172a;
+  --border-accent:#d9381e;
+  --accent-color:#d9381e;
+  --accent-color-hover:#b91c1c;
+  --accent-subtle:#fee2e2;
+  --text-main:#09090b;
+  --text-body:#0f172a;
+  --text-secondary:#334155;
+  --text-muted:#475569;
+  --text-inverse:#ffffff;
+  --font-sans:"Noto Sans JP","Inter",system-ui,sans-serif;
+  /* 14U grid */
+  --gap:20px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg-light);color:var(--text-body);font-family:var(--font-sans);line-height:1.8;padding-bottom:80px}
+/* 14U: 外側1u + 内側12u コンテンツ（14等分グリッド） */
+.main-grid{display:grid;grid-template-columns:repeat(14,1fr);gap:var(--gap)}
+.content{grid-column:2/14}
+/* header */
+header{background:var(--bg-surface);border-bottom:1px solid var(--border-subtle);padding:44px 0 38px;text-align:center}
+header h1{font-size:2.4rem;font-weight:700;letter-spacing:.3px;color:var(--text-main)}
+header .sub{color:var(--text-secondary);margin-top:10px;font-size:1.1rem}
+.badge{display:inline-block;margin-top:14px;padding:5px 16px;border:1px solid var(--border-accent);color:var(--accent-color);background:var(--accent-subtle);border-radius:99px;font-size:.85rem;font-weight:500}
+/* toc */
+.toc{background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:12px;padding:20px 24px;margin:28px 0;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.toc b{color:var(--accent-color)}
+.toc ol{padding-left:20px;margin-top:8px;color:var(--text-muted)}
+.toc li{margin:7px 0}
+.toc a{color:var(--text-secondary);text-decoration:none;display:inline-block;padding:3px 0}
+.toc a:hover{color:var(--accent-color)}
+/* sections */
+section{margin-top:44px}
+h2{font-size:1.55rem;font-weight:700;color:var(--text-main);border-bottom:2px solid var(--border-accent);padding-bottom:8px;margin-bottom:18px}
+h3{color:var(--accent-color);margin:20px 0 8px;font-weight:600}
+p,li{color:var(--text-body)}
+ul,ol{padding-left:22px}
+li{margin:7px 0}
+/* panels */
+.panel{background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:10px;padding:18px 20px;margin:16px 0}
+.note{border-left:4px solid var(--accent-color);background:var(--accent-subtle)}
+.warn{background:var(--bg-card-subtle);border:1px solid #fca5a5;border-radius:10px;padding:16px 18px;margin:16px 0}
+.warn b{color:#b91c1c}
+code,.code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+.cmd{display:block;background:var(--bg-surface-hover);color:var(--text-body);border:1px solid var(--border-subtle);border-radius:8px;padding:11px 16px;margin:8px 0;overflow-x:auto;font-size:.95rem}
+.cmd .cm{color:var(--accent-color);font-weight:600}
+kbd{background:var(--bg-surface-hover);border:1px solid var(--border-strong);border-bottom-width:2px;border-radius:5px;padding:1px 8px;font-family:ui-monospace,monospace;font-size:.88rem}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.94rem}
+th,td{border:1px solid var(--border-subtle);padding:10px 14px;text-align:left}
+th{background:var(--bg-card-subtle);color:var(--text-main);font-weight:700}
+tr:nth-child(even) td{background:var(--bg-card-subtle)}
+/* steps */
+.steps{list-style:none;counter-reset:step;padding:0}
+.steps li{counter-increment:step;position:relative;padding:16px 0 16px 54px;border-bottom:1px solid var(--border-subtle)}
+.steps li::before{content:counter(step);position:absolute;left:4px;top:16px;width:32px;height:32px;background:var(--accent-color);color:var(--text-inverse);font-weight:700;border-radius:50%;display:flex;align-items:center;justify-content:center}
+/* faq */
+details{background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:8px;padding:14px 18px;margin:10px 0;overflow:hidden}
+summary{cursor:pointer;color:var(--accent-color);font-weight:600;min-height:24px}
+details[open] summary{color:var(--accent-color-hover)}
+details p{margin-top:8px;color:var(--text-secondary)}
+/* footer */
+footer{margin-top:56px;text-align:center;color:var(--text-muted);font-size:.87rem;border-top:1px solid var(--border-subtle);padding-top:24px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap content" style="max-width:880px;margin:0 auto">
+    <h1>yume-hyper-min-cs</h1>
+    <p class="sub">コマンド1つで AI にプログラミングをさせる ・ インストールガイド</p>
+    <div class="badge">対象: Windows（macOS/Linux も同様）｜ 所要時間: 3分</div>
+    <div class="panel" style="margin-top:14px;border-left:6px solid #2a7f2a">
+      <b>★ v1.8.0-cs: C#ネイティブ版 — Node.js 不要です</b>
+      <p style="margin:8px 0 0">このフォークは <b>.NET SDK 8 だけで動く</b>（npm 不要）。最短ルート:</p>
+      <ol style="margin:8px 0 0 18px">
+        <li><a href="https://dotnet.microsoft.com/download" target="_blank" rel="noopener">.NET SDK 8</a> を入れる（既に入っていれば不要）</li>
+        <li>このフォルダで <code>install.cmd</code>（Windows）/ <code>bash install.sh</code> を実行</li>
+        <li><code>dotnet run -- --init</code> で OpenRouter キーを登録</li>
+        <li><code>dotnet run -- --doctor</code> で環境診断（Unity のライセンス・Smart App Control も確認）</li>
+        <li><code>dotnet run -- "こんにちはと書いた hello.txt を作って"</code></li>
+      </ol>
+      <p style="margin:8px 0 0">以下は従来の Node.js 版（agent.mjs）の説明です。C#版を使う場合は Node.js の章は読み飛ばして構いません。</p>
+    </div>
+  </div>
+</header>
+
+<div class="main-grid">
+<div class="content">
+
+  <!-- 目次 -->
+  <nav class="toc">
+    <b>このページの内容</b>
+    <ol>
+      <li><a href="#why">1. なぜこれを入れる必要があるのか</a></li>
+      <li><a href="#before">2. 準備（Node.js のインストール）</a></li>
+      <li><a href="#install">3. yume-hyper-min のインストール</a></li>
+      <li><a href="#key">4. キー登録（無料・約5分）</a></li>
+      <li><a href="#first">5. 最初の動作テスト</a></li>
+      <li><a href="#usage">6. 使い方いろいろ</a></li>
+      <li><a href="#ui">7. Web画面チェック（おまけ機能）</a></li>
+      <li><a href="#faq">8. FAQ</a></li>
+    </ol>
+  </nav>
+
+  <!-- 1 why -->
+  <section id="why">
+    <h2>1. なぜこれを入れる必要があるのか</h2>
+    <div class="panel">
+      <p>「<b>AIにプログラミングをやらせる</b>」ための道具です。順序立てて説明します。</p>
+      <h3>まず知っておいてほしいこと</h3>
+      <p>今どきの AI（ChatGPT など）は、<b>チャットでの相談は得意</b>ですが、実際に自分のパソコンの中のファイルを読んだり・作ったり・実行したりは<b>勝手にはできません</b>。AI とあなたのパソコンは、ふだんは「会話だけの別々の部屋」にいる状態です。</p>
+      <h3>yume-hyper-min がやること</h3>
+      <p>これを入れると、AI に次の4つの「手」が生えて、あなたのパソコンの中で本当に作業できるようになります:</p>
+      <ul>
+        <li><b>read</b> — あなたのファイルの中身を読む</li>
+        <li><b>write</b> — ファイルを新しく作る</li>
+        <li><b>edit</b> — 作ったファイルを書き直す</li>
+        <li><b>bash</b> — コマンドを実行して動作確認する</li>
+      </ul>
+      <p>つまり「<b>プログラミングをする AI 担任の先生</b>」を、あなたのパソコンの中に用意してあげるイメージです。あなたは指示を出すだけ。</p>
+    </div>
+    <div class="warn">
+      <b>⚠ このツールが必要な人 / そうでない人</b><br>
+      ・ 教材の通りに AI に実装させたい・課題を完成させたい人 → <b>必要</b><br>
+      ・ 「AI とただ話したいだけ」なら、今お使いの ChatGPT 等と変わらないので無理に不要です。<br>
+      ただし、今後エンジニア/クリエイターを目指すなら、早いうちに「AI にファイルを触らせる」この道具に慣れておくと有利です。
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section id="before">
+    <h2>2. 事前準備: Node.js を入れる（2分）</h2>
+    <p>お使いのパソコンで、このソフトを動かす土台（Node.js）が入っていないか確認します。</p>
+    <div class="panel">
+      <p><b>① 確認</b> — スタートメニューで「cmd」と打ち、<b>コマンドプロンプト</b>を起動して下の文字を打ってEnter:</p>
+      <code class="code-size cmd"><span class="cm">node -v</span></code>
+      <p>「v20〜v22 くらい」と表示されたら <b>もう入っています</b>（手順3へ）。「〜認識されていません」なら次へ。</p>
+      <p><b>② インストール</b> — 下の公式サイトから、黄色いボタンの <b>LTS</b> 版をダウンロード → .msi をダブルクリック → Next を押し続けて完了。</p>
+      <code class="cmd"><span class="cm">https://nodejs.org/</span></code>
+      <p><b>③ 再確認</b> — コマンドプロンプトを<b>閉じて開き直し</b>、もう一度 <code>node -v</code>。表示されたらOK。</p>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section id="install">
+    <h2>3. yume-hyper-min のインストール（2分）</h2>
+    <div class="steps">
+      <li>配られたフォルダ（<code>yume-hyper-min</code>）を分かりやすい場所に置く。例: <code>C:\yume-hyper-min</code></li>
+      <li>フォルダの中の <code>install.cmd</code> を<b>ダブルクリック</b>。</li>
+      <li>黒いウィンドウで自動セットアップが進む。最後の「完了です」まで待つ。</li>
+      <li>コマンドプロンプトを新しく開き、次が打てることを確認:</li>
+      <li class="cmd"><span class="cm">yume-hyper-min --version</span>　→　yume-hyper-min v1.4.0</li>
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section id="key">
+    <h2>4. APIキーを登録（無料・約5分）</h2>
+    <p>AI に命令するための「通信カード」を無料で発行します。</p>
+    <div class="steps">
+      <li>ブラウザで <code>https://openrouter.ai/keys</code> を開く。</li>
+      <li>Google アカウントなどで<b>無料会員登録</b>。英語サイトですが簡単です。</li>
+      <li>「Create Key」でキーを発行し、<code>sk-or-v1-...</code> を<b>コピー</b>（他人に見せない）。</li>
+      <li>コマンドプロンプトで下記を実行:</li>
+      <li class="cmd">yume-hyper-min <span class="cm">--init</span></li>
+      <li>キーを貼り付け → Enter。「Web UI 検証も使う?」には <b>y</b> を。</li>
+      <li class="note panel" style="margin-top:10px">✓「保存しました」「キーは有効です」と出れば完了。</li>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section id="first">
+    <h2>5. 最初の動作テスト（1分）</h2>
+    <p>作業用フォルダを作って、その中で実行すると安全です。</p>
+    <code class="cmd">mkdir <span class="cm">C:\yume-demo</span>　&amp;&amp;　cd <span class="cm">C:\yume-demo</span><br>yume-hyper-min "こんにちはと書いた hello.txt を作って"</code>
+    <p>数秒待つと AI が <code>hello.txt</code> を作ってくれます。エクスプローラーで中身を見てみてください。</p>
+    <div class="panel note">💡 初回は「bash してよいか?」と聞かれることがあります（安全確認）。<code>y</code> で進めます。全部自動がいいなら <code>--yes</code>。</div>
+  </section>
+
+  <!-- 6 -->
+  <section id="usage">
+    <h2>6. 使い方いろいろ</h2>
+    <table>
+      <tr><th>やりたいこと</th><th>コマンド例</th></tr>
+      <tr><td>新しいコードを作る</td><td><code>yume-hyper-min "TODOアプリを1ファイルで作って"</code></td></tr>
+      <tr><td>自動で最後まで（確認なし）</td><td><code>yume-hyper-min --yes "全部おまかせで"</code></td></tr>
+      <tr><td>前回の続きから</td><td><code>yume-hyper-min --resume "直したので続き"</code></td></tr>
+      <tr><td>安い・軽いモデルで</td><td><code>yume-hyper-min --lite "低スペックで"</code></td></tr>
+      <tr><td>モデルを選んで</td><td><code>yume-hyper-min --model cohere/north-mini-code:free "レビュー"</code></td></tr>
+      <tr><td>ヘルプを見る</td><td><code>yume-hyper-min --help</code></td></tr>
+    </table>
+  </section>
+
+  <!-- 7 -->
+  <section id="ui">
+    <h2>7. Web 画面のチェック（おまけ・すごい）</h2>
+    <p>HTML で画面を作ったとき、レイアウト崩れ（はみ出し・ボタンが見えない・小さすぎ等）を機械的に見つけます。軽いモデルでも正確です。</p>
+    <code class="cmd">node skills\ui-web\ui-graph.mjs scan index.html</code>
+    <p>「異常 0」なら合格。「ERROR」があれば、どこが崩れてるかを日本語で教えてくれます。</p>
+  </section>
+
+  <!-- 7.5 -->
+  <section id="local-webserver">
+    <h2>7.5 HTMLを安全に表示する（file://を使わない）</h2>
+    <p>HTMLやJavaScriptを確認するときは、ファイルをダブルクリックせず、同梱のローカルWebサーバーを使います。これでfetch・ES Modules・相対パスが本番に近いHTTP環境で動きます。</p>
+    <code class="cmd">cd <span class="cm">C:\yume-demo</span><br>node <span class="cm">C:\yume-hyper-min\webserver.mjs</span></code>
+    <p>表示された <code>http://127.0.0.1:4173/</code> をChrome/Edgeで開いてください。終了は <kbd>Ctrl+C</kbd> です。このサーバーはこのPC（<code>127.0.0.1</code>）だけで待ち受けます。</p>
+  </section>
+
+  <!-- 8 -->
+  <section id="faq">
+    <h2>8. FAQ</h2>
+    <details>
+      <summary>Q. お金はかかりますか?</summary>
+      <p>基本<b>無料</b>です。デフォルトの「openrouter/free」は無料モデル。環境によって有料のものもありますが、最初は無料のままで十分です。</p>
+    </details>
+    <details>
+      <summary>Q. Windows 以外（Mac）でも?</summary>
+      <p>動きます。フォルダ内の <code>install.sh</code> を使うだけです（本ガイドは Windows 用に書きました）。</p>
+    </details>
+    <details>
+      <summary>Q. ネット接続が必要?</summary>
+      <p>AI と話すときはネットが必要です（インターネット経由で AI に接続）。オフラインでは使えません。</p>
+    </details>
+    <details>
+      <summary>Q. 「OPENROUTER_API_KEY が未設定」と出る</summary>
+      <p>キーがまだ登録されていない、または --init が前に失敗しています。「4. API キー登録」をもう一度やって、正しいキーを貼ってください。</p>
+    </details>
+    <details>
+      <summary>Q. 「◯◯ が見つからない」（playwright 等）のエラー</summary>
+      <p>Web 画面チェック（7章）を使うときだけ。本体のプログラムには影響しません。直したいなら <code>cd skills\ui-web &amp;&amp; npm install</code>。</p>
+    </details>
+    <details>
+      <summary>Q. 質のいいコードを書かせたい。モデル選びは?</summary>
+      <p>デフォルトのままで OK。このハーネスは「軽いモデルでも動く」よう作ってあります。何より「指示を明確に」することの方が大事です。</p>
+    </details>
+    <details>
+      <summary>Q. 自分の作品を提出したい</summary>
+      <p>このツールは学習用です。作ったコードや、うまくいったコマンドと、自分で「ここでどう考えたか」の説明を添えると最高の提出物になります。</p>
+    </details>
+  </section>
+
+  <footer>
+    yume-hyper-min v1.4.0 · Windows対応 · デザインシステム（kikaku / 14U）準拠<br>
+    このガイドは配布物の <code>INSTALL_GUIDE.html</code>
+  </footer>
+
+</div>
+</div>
+</body>
+</html>

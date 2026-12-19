@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <AssemblyName>yume-hyper-min-cs</AssemblyName>
+    <RootNamespace>YumeHyperMin</RootNamespace>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <!-- unity/McpBridge.cs is a Unity Editor plugin, excluded from this harness build -->
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="agent.cs" />
+  </ItemGroup>
+</Project>

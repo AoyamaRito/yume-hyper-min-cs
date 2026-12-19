@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pi Coding Agent Demo Website</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <h1>Pi Coding Agent Demo Site</h1>
+        <nav class="main-nav">
+            <a href="#features">Features</a>
+            <a href="#how-it-works">How It Works</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <main id="content">
+        <section id="intro" class="hero">
+            <h2>Welcome to the Pi Harness Demo</h2>
+            <p>This is a website built using the <strong>Pi Coding Agent Harness</strong>. 
+            It demonstrates how to leverage Pi's extensibility, skills, and tools.</p>
+            <button id="demo-btn" class="btn">Run Pi Demo</button>
+        </section>
+
+        <section id="features" class="features">
+            <h2>Key Features</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h3>Extensible Architecture</h3>
+                    <p>The Pi harness is built around <em>extensions</em>, <em>skills</em>, and <em>prompt templates</em> — allowing you to customize every aspect.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Multi-Modal Interaction</h3>
+                    <p>Supports <code>read</code>, <code>write</code>, <code>edit</code>, <code>bash</code>, <code>grep</code>, <code>find</code>, <code>ls</code> tools.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Session Management</h3>
+                    <p>Branching, compaction, export, import — all built-in.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Custom Tools & Skills</h3>
+                    <p>Add TypeScript extensions, prompt templates, and skills on demand.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="how-it-works" class="how-it-works">
+            <h2>How It Works</h2>
+            <p><strong>1.</strong> Define your goal (e.g., "build a website").</p>
+            <p><strong>2.</strong> Use Pi's <code>/skill:</code> command to activate relevant capabilities.</p>
+            <p><strong>3.</strong> Leverage <code>/model</code> to switch between providers (Claude, GPT, etc.).</p>
+            <p><strong>4.</strong> Iterate with <code>/compact</code> and <code>/export</code> for efficient management.</p>
+        </section>
+
+        <section id="contact" class="contact">
+            <h2>Get In Touch</h2>
+            <p>Email: <a href="mailto:hello@example.com">hello@example.com</a></p>
+            <p>GitHub: <a href="https://github.com/example/pi-harness-demo" target="_blank">github.com/example/pi-harness-demo</a></p>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Pi Coding Agent Demo. Built with <a href="https://pi.dev">Pi</a>.</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+# ビルド成果物
+bin/
+obj/
+*.dll
+
+# 依存・生成物
+node_modules/
+package-lock.json.bak
+
+# 配布物（GitHub Releases で配る）
+dist/
+*.tgz
+*.zip
+
+# 秘密情報（絶対にコミットしない）
+.env
+*.key
+
+# OS / エディタ
+Thumbs.db
+.DS_Store

@@ -1,0 +1,13 @@
+{
+  "name": "ui-web",
+  "version": "1.0.0",
+  "description": "yume-hyper-min のオプションスキル: Web UI ロジカルグラフ抽出・異常検知（playwright-core 任意）",
+  "type": "module",
+  "main": "ui-graph.mjs",
+  "scripts": {
+    "test": "node test.mjs"
+  },
+  "dependencies": {
+    "playwright-core": "^1.55.0"
+  }
+}
